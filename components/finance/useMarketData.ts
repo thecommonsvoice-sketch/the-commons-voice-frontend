@@ -76,3 +76,21 @@ export function formatPrice(value: number): string {
 export function isPositive(change: number): boolean {
   return change >= 0;
 }
+
+/** NSE market hours: Mon–Fri, 9:15–15:30 IST */
+export function getIndianMarketStatus(
+  now: Date = new Date()
+): { open: boolean; label: string } {
+  try {
+    const ist = new Date(
+      now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+    );
+    const day = ist.getDay();
+    const mins = ist.getHours() * 60 + ist.getMinutes();
+    const weekday = day >= 1 && day <= 5;
+    const open = weekday && mins >= 9 * 60 + 15 && mins <= 15 * 60 + 30;
+    return { open, label: open ? "NSE Open" : "NSE Closed" };
+  } catch {
+    return { open: false, label: "NSE" };
+  }
+}

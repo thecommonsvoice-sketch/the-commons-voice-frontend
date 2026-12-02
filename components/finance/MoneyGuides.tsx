@@ -1,8 +1,9 @@
-import { Landmark, PiggyBank, Receipt, TrendingUp } from "lucide-react";
+import { PiggyBank, Receipt, TrendingUp, Landmark } from "lucide-react";
 
 const guides = [
   {
     icon: PiggyBank,
+    numeral: "I.",
     title: "Budgeting Basics",
     summary:
       "The 50/30/20 rule split between needs, wants and savings — and how to track your monthly cash flow without spreadsheets taking over your life.",
@@ -14,6 +15,7 @@ const guides = [
   },
   {
     icon: Receipt,
+    numeral: "II.",
     title: "Tax Saving (80C)",
     summary:
       "Legitimate ways to reduce your taxable income under Section 80C and related sections, updated for the current financial year.",
@@ -25,6 +27,7 @@ const guides = [
   },
   {
     icon: TrendingUp,
+    numeral: "III.",
     title: "SIP & Mutual Funds",
     summary:
       "How systematic investment plans average out market volatility, and how to choose between index, flexi-cap and debt funds.",
@@ -36,6 +39,7 @@ const guides = [
   },
   {
     icon: Landmark,
+    numeral: "IV.",
     title: "Gold vs Fixed Deposit",
     summary:
       "Where safer instruments beat gold and where gold wins — evaluating returns, liquidity and taxation side by side.",
@@ -50,39 +54,48 @@ const guides = [
 export default function MoneyGuides() {
   return (
     <section aria-label="Money guides">
-      <div className="flex items-center justify-between border-b border-[#E2D9CE] pb-2 mb-4">
-        <h2 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#3C3835]">
+      {/* Broadsheet section head */}
+      <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#1A1715] pb-1.5 mb-5">
+        <h2 className="font-headline text-xl sm:text-2xl font-black text-[#1A1715] tracking-tight flex items-center gap-2.5">
+          <span className="font-sans text-[10px] uppercase tracking-widest bg-[#C2410C] text-white px-2 py-0.5 font-extrabold shrink-0">
+            Primer
+          </span>
           Money Guides
         </h2>
-        <span className="font-sans text-[10px] uppercase font-bold tracking-widest text-[#68635D] bg-[#F3EDE5] px-2 py-0.5 border border-[#E2D9CE]">
-          Explainers
+        <span className="font-sans text-[10px] uppercase font-bold tracking-widest text-[#68635D] hidden sm:block">
+          Explainers · Not Advice
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {guides.map(({ icon: Icon, title, summary, points }) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+        {guides.map(({ icon: Icon, numeral, title, summary, points }) => (
           <article
             key={title}
-            className="bg-[#FAF7F2] border border-[#E2D9CE] p-5 hover:border-[#1A1715] transition-colors"
+            className="group border-t-2 border-[#1A1715] pt-4 hover:border-[#C2410C] transition-colors"
           >
-            <div className="flex items-center gap-2.5 mb-2.5">
-              <span className="w-8 h-8 bg-[#1A1715] text-[#FAF7F2] flex items-center justify-center shrink-0">
-                <Icon className="w-4 h-4" />
+            <div className="flex items-baseline gap-3 mb-2">
+              <span className="font-headline text-2xl font-black text-[#C2410C] leading-none shrink-0">
+                {numeral}
               </span>
-              <h3 className="font-serif font-black text-base text-[#1A1715]">
-                {title}
-              </h3>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Icon className="w-4 h-4 text-[#68635D] shrink-0 group-hover:text-[#C2410C] transition-colors" />
+                <h3 className="font-headline text-lg sm:text-xl font-bold text-[#1A1715] group-hover:text-[#C2410C] transition-colors leading-tight">
+                  {title}
+                </h3>
+              </div>
             </div>
-            <p className="font-serif text-sm text-[#3C3835] leading-relaxed mb-3">
+
+            <p className="font-serif text-sm text-[#3C3835] leading-relaxed mb-3 pl-0 sm:pl-[calc(1.5rem+0.75rem)]">
               {summary}
             </p>
-            <ul className="space-y-1.5">
+
+            <ul className="space-y-1.5 pl-0 sm:pl-[calc(1.5rem+0.75rem)]">
               {points.map((point) => (
                 <li
                   key={point}
                   className="font-sans text-[11.5px] text-[#68635D] flex items-start gap-2"
                 >
-                  <span className="text-[#C2410C] font-bold mt-px">›</span>
+                  <span className="text-[#C2410C] font-bold mt-px">—</span>
                   {point}
                 </li>
               ))}
@@ -91,8 +104,9 @@ export default function MoneyGuides() {
         ))}
       </div>
 
-      <p className="font-sans text-[10px] uppercase tracking-widest text-[#68635D] mt-4">
-        For information only — not investment advice
+      <p className="font-serif italic text-xs text-[#68635D] mt-6 pt-3 border-t border-[#E2D9CE]">
+        For information only — consult a registered financial adviser before
+        investing.
       </p>
     </section>
   );

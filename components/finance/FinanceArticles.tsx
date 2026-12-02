@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Newspaper } from "lucide-react";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Pagination } from "@/components/Pagination";
 import type { Article } from "@/lib/types";
@@ -54,13 +53,16 @@ export default function FinanceArticles() {
 
   return (
     <section aria-label="Finance articles">
-      <div className="flex items-center justify-between border-b border-[#E2D9CE] pb-2 mb-4">
-        <h2 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#3C3835] flex items-center gap-2">
-          <Newspaper className="w-3.5 h-3.5 text-[#C2410C]" />
-          Finance Desk
+      {/* Broadsheet section head */}
+      <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#1A1715] pb-1.5 mb-5">
+        <h2 className="font-headline text-xl sm:text-2xl font-black text-[#1A1715] tracking-tight flex items-center gap-2.5">
+          <span className="font-sans text-[10px] uppercase tracking-widest bg-[#1A1715] text-[#FAF7F2] px-2 py-0.5 font-extrabold shrink-0">
+            Desk
+          </span>
+          Filed by Our Reporters
         </h2>
         <span className="font-sans text-[10px] uppercase font-bold tracking-widest text-[#68635D] bg-[#F3EDE5] px-2 py-0.5 border border-[#E2D9CE]">
-          {loading ? "Loading…" : `${total} stor${total === 1 ? "y" : "ies"}`}
+          {loading ? "Gathering…" : `${total} stor${total === 1 ? "y" : "ies"}`}
         </span>
       </div>
 
@@ -82,12 +84,13 @@ export default function FinanceArticles() {
       )}
 
       {!loading && !error && articles.length === 0 && (
-        <div className="border border-dashed border-[#E2D9CE] bg-[#FAF7F2] p-10 text-center">
-          <p className="font-serif text-[#3C3835] text-lg mb-1">
-            No finance stories published yet
+        <div className="border border-[#1A1715] bg-white p-12 text-center">
+          <p className="font-headline font-black text-2xl text-[#1A1715] mb-2">
+            No stories filed yet
           </p>
-          <p className="font-sans text-xs text-[#68635D]">
-            Our reporters are working on it — check back soon.
+          <p className="font-serif italic text-sm text-[#68635D] max-w-md mx-auto">
+            Our finance reporters are working the beat — dispatches will appear
+            here the moment they are published.
           </p>
         </div>
       )}
@@ -95,8 +98,12 @@ export default function FinanceArticles() {
       {!loading && !error && articles.length > 0 && (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
+            {articles.map((article, index) => (
+              <ArticleCard
+                key={article.id}
+                article={article}
+                variant={index === 0 ? "featured" : "default"}
+              />
             ))}
           </div>
 

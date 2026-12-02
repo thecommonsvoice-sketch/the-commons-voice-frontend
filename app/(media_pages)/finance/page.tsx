@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Landmark, RefreshCw } from "lucide-react";
+import MarketTicker from "@/components/finance/MarketTicker";
 import MarketIndices from "@/components/finance/MarketIndices";
 import GoldSilverCard from "@/components/finance/GoldSilverCard";
 import CryptoPrices from "@/components/finance/CryptoPrices";
@@ -10,64 +10,105 @@ import MoneyGuides from "@/components/finance/MoneyGuides";
 import { LiveCurrencyBox } from "@/components/LiveCurrencyTicker";
 
 export default function FinancePage() {
+  const today = new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
-    <main className="relative p-6 max-w-7xl mx-auto">
-      {/* Decorative background shapes */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-200/20 rounded-full -z-10 blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-200/20 rounded-full -z-10 blur-3xl" />
+    <div className="w-full bg-[#FAF7F2] text-[#1A1715] min-h-screen">
+      {/* Exchange-style scrolling tape */}
+      <MarketTicker />
 
-      {/* Hero */}
-      <header className="text-center mb-10">
-        <span className="inline-flex items-center gap-2 font-sans text-[10px] uppercase font-extrabold tracking-[0.2em] text-[#15803D] bg-[#F0FDF4] border border-[#86EFAC] px-3 py-1 mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
-          Markets · Money · Wealth
-        </span>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-3">
-          Finance
-        </h1>
-        <p className="font-serif text-sm sm:text-base text-[#3C3835] max-w-2xl mx-auto leading-relaxed">
-          Live indices, currencies, commodities and crypto — alongside our
-          reporters&apos; coverage of the stories moving your money.
-        </p>
-      </header>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-6 sm:py-8">
+        {/* ── FOLIO LINE ── */}
+        <div className="flex flex-wrap items-center justify-between gap-y-1.5 border-b border-[#E2D9CE] pb-2 font-sans text-[10px] uppercase font-bold tracking-widest text-[#68635D]">
+          <span>The Commons Voice · Financial Edition</span>
+          <span className="hidden md:inline font-serif italic normal-case tracking-normal text-[11px]">
+            {today}
+          </span>
+          <span className="flex items-center gap-1.5 text-[#15803D]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
+            Live Markets
+          </span>
+        </div>
 
-      {/* Market indices */}
-      <div className="mb-8">
-        <MarketIndices />
-      </div>
+        {/* ── MASTHEAD ── */}
+        <header className="text-center pt-7 pb-6 mb-8 border-b-[3px] border-double border-[#1A1715]">
+          <div className="flex items-center justify-center gap-3 mb-3 font-sans text-[10px] uppercase font-extrabold tracking-[0.3em] text-[#C2410C]">
+            <span className="h-px w-10 bg-[#C2410C]" />
+            Markets · Money · Wealth
+            <span className="h-px w-10 bg-[#C2410C]" />
+          </div>
 
-      {/* FX + Metals + Crypto */}
-      <section
-        aria-label="Currencies, metals and crypto"
-        className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-12"
-      >
-        <LiveCurrencyBox />
-        <GoldSilverCard />
-        <CryptoPrices />
-      </section>
+          <h1 className="font-headline font-black text-[13vw] sm:text-7xl md:text-8xl leading-[0.9] tracking-tight text-[#1A1715]">
+            FINANCE
+          </h1>
 
-      {/* Divider */}
-      <div className="flex items-center gap-3 mb-10">
-        <div className="h-px flex-1 bg-[#E2D9CE]" />
-        <Landmark className="w-4 h-4 text-[#68635D]" />
-        <div className="h-px flex-1 bg-[#E2D9CE]" />
-      </div>
+          <p className="font-serif italic text-sm sm:text-base text-[#3C3835] max-w-2xl mx-auto mt-4 leading-relaxed">
+            Live indices, currencies, commodities and crypto — alongside our
+            reporters&apos; coverage of the stories moving your money.
+          </p>
+        </header>
 
-      {/* Own finance articles */}
-      <div className="mb-14">
-        <FinanceArticles />
-      </div>
+        {/* ── THE MARKET BOARD ── */}
+        <div className="mb-10">
+          <MarketIndices />
+        </div>
 
-      {/* Static guides */}
-      <div className="mb-12">
-        <MoneyGuides />
-      </div>
+        {/* ── THE TAPE ── */}
+        <section aria-label="Currencies, metals and crypto">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[#1A1715] pb-1.5 mb-4">
+            <h2 className="font-headline text-xl sm:text-2xl font-black text-[#1A1715] tracking-tight flex items-center gap-2.5">
+              <span className="font-sans text-[10px] uppercase tracking-widest bg-[#C2410C] text-white px-2 py-0.5 font-extrabold shrink-0">
+                Tape
+              </span>
+              Currencies · Metals · Crypto
+            </h2>
+            <span className="font-sans text-[10px] uppercase font-bold tracking-widest text-[#68635D] hidden sm:block">
+              Indicative Rates
+            </span>
+          </div>
 
-      {/* Footer note */}
-      <div className="flex items-center justify-center gap-2 mt-6 text-center text-[#68635D] font-sans text-[11px] uppercase tracking-widest">
-        <RefreshCw className="w-3 h-3" />
-        Market data refreshes automatically
-      </div>
-    </main>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <LiveCurrencyBox />
+            <GoldSilverCard />
+            <CryptoPrices />
+          </div>
+        </section>
+
+        {/* ── ORNAMENT DIVIDER ── */}
+        <div className="flex items-center gap-4 my-12">
+          <div className="h-px flex-1 bg-[#D1C4B5]" />
+          <span className="font-headline text-lg text-[#C2410C] leading-none">
+            ❦
+          </span>
+          <div className="h-px flex-1 bg-[#D1C4B5]" />
+        </div>
+
+        {/* ── THE FINANCE DESK ── */}
+        <div className="mb-14">
+          <FinanceArticles />
+        </div>
+
+        {/* ── MONEY GUIDES ── */}
+        <div className="mb-12">
+          <MoneyGuides />
+        </div>
+
+        {/* ── FOLIO FOOTER ── */}
+        <footer className="pt-4 border-t-2 border-[#1A1715] flex flex-wrap items-center justify-between gap-2 font-sans text-[10px] uppercase font-bold tracking-widest text-[#68635D]">
+          <span>The Commons Voice · Financial Desk</span>
+          <span className="hidden sm:inline">
+            Quotes: Yahoo Finance · CoinGecko · Open Exchange Rates
+          </span>
+          <span className="font-serif italic normal-case tracking-normal">
+            Information only — not investment advice
+          </span>
+        </footer>
+      </main>
+    </div>
   );
 }
