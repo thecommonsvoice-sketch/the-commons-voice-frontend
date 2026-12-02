@@ -77,6 +77,7 @@ export default function Navbar() {
     { name: "Politics", href: "/categories/politics" },
     { name: "Science & Tech", href: "/categories/science-and-technology" },
     { name: "Business", href: "/categories/business" },
+    { name: "Finance", href: "/finance" },
     { name: "World", href: "/categories/world" },
     { name: "Sports", href: "/categories/sports-and-entertainment" },
     { name: "Defence", href: "/categories/defence" },

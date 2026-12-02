@@ -23,7 +23,7 @@ export async function GET() {
     .map((category: any) => {
       // For main categories like business, sports, etc., we want the direct route
       // Otherwise fallback to /category/[slug]
-      const isMainCategory = ['business', 'sports', 'health', 'science', 'tech', 'entertainment', 'lifestyle', 'tv', 'general', 'politics'].includes(category.slug);
+      const isMainCategory = ['business', 'sports', 'health', 'science', 'tech', 'entertainment', 'lifestyle', 'tv', 'general', 'politics', 'finance'].includes(category.slug);
       
       const categoryPath = isMainCategory ? `/${category.slug}` : `/category/${category.slug}`;
 

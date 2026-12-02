@@ -5,7 +5,8 @@ import {
   Briefcase,
   HeartPulse,
   Palette,
-  Bike
+  Bike,
+  TrendingUp
 } from "lucide-react";
 
 export const portalNav = [
@@ -23,6 +24,7 @@ export const portalNav = [
   // },
   { label: "Life+Style", href: "/lifestyle", icon: Palette },
   { label: "Business", href: "/business", icon: Briefcase },
+  { label: "Finance", href: "/finance", icon: TrendingUp },
   { label: "Health", href: "/health", icon: HeartPulse },
   // { label: "Fact Check", href: "/fact-check", icon: CheckCircle },
 ];

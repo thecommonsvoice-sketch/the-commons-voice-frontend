@@ -9,6 +9,7 @@ export default function Footer() {
     { name: "Science & Technology", href: "/categories/science-and-technology" },
     { name: "Sports & Entertainment", href: "/categories/sports-and-entertainment" },
     { name: "Business & Commerce", href: "/categories/business" },
+    { name: "Finance & Markets", href: "/finance" },
     { name: "World & Regional Wire", href: "/categories/world" },
     { name: "Defence & Strategic Affairs", href: "/categories/defence" },
   ];
