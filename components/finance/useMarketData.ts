@@ -47,9 +47,13 @@ export function useMarketData() {
   useEffect(() => {
     if (cached && Date.now() - cacheAt < CLIENT_TTL) {
       setLoading(false);
-      return;
+    } else {
+      load();
     }
-    load();
+
+    // Auto-refresh every minute while the page is open
+    const interval = setInterval(load, 60_000);
+    return () => clearInterval(interval);
   }, [load]);
 
   return { data, loading, error, reload: load };
